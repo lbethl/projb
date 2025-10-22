@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+
+<html>
+<head>
+    <title>🔮 Aplicaciones Innovadoras y Futuro</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Josefin+Sans|Roboto|Numans|Trirong|Dancing Script">
+    <style>
+        /* Estilos para el contenedor del dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+            transition: padding-bottom 0.5s;
+        }
+        
+        /* Estilos para el dropdown al pasar el mouse */
+        .dropdown:hover {
+            padding-bottom: 250px;
+        }
+
+        /* Estilos para el enlace principal del dropdown */
+        .droppp {
+            background-color: #4fd1c5;
+            color: #ffffff;
+            padding: 14px 24px;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            font-family: "Roboto", sans-serif;
+        }
+        
+        /* Estilos para el enlace principal del dropdown al pasar el mouse */
+        .droppp:hover {
+            transform: scale(1.05);
+        }
+
+        /* Estilos para el contenido del dropdown */
+        .dropdownContent {
+            display: none;
+            position: absolute;
+            background-color: #e6f7f5;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        /* Estilos para mostrar el contenido del dropdown al pasar el mouse */
+        .dropdown:hover .dropdownContent {
+            display: block;
+        }
+
+        /* Estilos para los enlaces de temas en el dropdown */
+.temaDropdown {
+    display: inline-block; /* Mostrar en línea */
+    width: 180px; /* Ancho fijo */
+    height: 40px; /* Alto fijo */
+    padding: 8px 14px; /* Espaciado interno */
+    vertical-align: top; /* Alineación al top */
+    margin: 8px; /* Margen */
+    background-color: #4fd1c5; /* Fondo turquesa */
+    color: white; /* Texto blanco */
+    text-align: center; /* Centrar texto */
+    text-decoration: none; /* Sin subrayado */
+    border-radius: 8px; /* Bordes redondeados */
+    font-family: "Josefin Sans", sans-serif; /* Fuente */
+    font-weight: bold; /* Negrita */
+    font-size: 16px; /* Tamaño fuente */
+    transition: transform 0.5s; /* Animación suave */
+}
+        
+        /* Estilos para los enlaces de temas en el dropdown al pasar el mouse */
+        .temaDropdown:hover {
+            background-color: #3aa89b;
+            transform: scale(1.1);
+            color: #ffffff;
+        }
+
+        /* Estilos generales para el cuerpo de la página */
+        body {
+            font-family: "Trirong", serif;
+            background-color: #e6f7f5;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+        }
+
+        /* Estilos para el contenedor principal */
+        .contenedor-principal {
+            width: 80%; /* Cambiado de 90% a 80% para reducir el tamaño horizontal */
+            max-width: 1000px; /* Cambiado de 1200px a 1000px para reducir el tamaño horizontal */
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px #000000;
+            padding: 30px;
+        }
+
+        /* Estilos para el contenido principal de la página */
+        .contenidopagina {
+            font-family: "Numans", sans-serif;
+            text-align: left;
+        }
+
+        /* Estilos generales para tablas */
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px auto;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow:#000000;
+        }
+
+        /* Estilos para td dentro de tablas */
+        td {
+            padding: 15px;
+            vertical-align: top;
+            border-bottom: 1px solid #e0f2f1;
+        }
+
+        /* Estilos para td en la cabecera principal de tablas */
+        .cabeceraprincipal td {
+            background-color: #4fd1c5;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        /* Estilos para td en la cabecera clara de tablas */
+        .cabeceraclara td {
+            background-color: #b2f5ea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Estilos generales para imágenes */
+        img {
+            display: block;
+            margin: 20px auto;
+            width: 35%;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px #000000;
+        }
+
+        /* Estilos para imágenes en la sub-tabla */
+        .subtable-img {
+            width: 150px; /* Cambiado de 100px a 150px para hacer las imágenes más grandes */
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px #000000;
+        }
+
+        /* Estilos para enlaces */
+        a {
+            color: #319795;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Estilos para enlaces que simulan botones (como el nuevo botón para el quiz) */
+        .quiz-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4fd1c5;
+            color: #ffffff;
+            border-radius: 4px;
+            font-weight: bold;
+            font-family: "Roboto", sans-serif;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        /* Estilos para el botón simulado al pasar el mouse */
+        .quiz-button:hover {
+            background-color: #3aa89b;
+            transform: scale(1.05);
+        }
+
+        /* Estilos para el pie de contenido */
+                .pieContenido {
+            background-color: #319795;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-family: "Roboto", sans-serif;
+            border-radius: 0px 0px 12px 12px;
+            margin-top: 30px;
+        }
+
+        /* Estilos para elementos marquee */
+        marquee {
+            background-color: #b2f5ea;
+            color: #1a202c;
+            padding: 8px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Estilos para la fila de conclusión en tablas */
+        .conclusion-row td {
+            background-color: #e6f7f5;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #4fd1c5;
+        }
+        
+        /* Estilos para el título de conclusión */
+        .conclusion-title {
+            font-size: 20px;
+            color: #319795;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: "Josefin Sans", sans-serif;
+        }
+
+        /* Estilos para el texto de conclusión */
+        .conclusion-text {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.6;
+        }
+       /* Estilos para el enlace de ir arriba */
+        .enlaceArriba {
+            display: block;
+            text-align: right;
+            margin-top: 40px;
+            font-size: 27px;
+            color: #319795;
+            text-decoration: none;
+            margin-right: 15px;
+            font-family: Dancing Script ;
+            font-weight: bold;
+        }
+
+        .enlaceArriba:hover {
+            color: #4fd1c5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dropdown">
+        <a href="#" class="droppp">Ver temas principales...</a>
+        <div class="dropdownContent">
+            <a href="index.html" class="temaDropdown">🏠 Ir a página principal</a>
+            <a href="pag1.html" class="temaDropdown">🌊 ¿Qué son las ondas electromagnéticas?</a>
+            <a href="pag2.html" class="temaDropdown">🌈 El espectro electromagnético</a>
+            <a href="pag3.html" class="temaDropdown">⚙️ Propiedades fundamentales</a>
+            <a href="pag4.html" class="temaDropdown">📡 Generación y detección</a>
+            <a href="pag5.html" class="temaDropdown">📻 Ondas de radio y microondas</a>
+            <a href="pag6.html" class="temaDropdown">🔥 Infrarrojo y radiación térmica</a>
+            <a href="pag7.html" class="temaDropdown">👁️ Luz visible y percepción humana</a>
+            <a href="pag8.html" class="temaDropdown">☀️ Ultravioleta (UV): beneficios y riesgos</a>
+            <a href="pag9.html" class="temaDropdown">🩻 Rayos X</a>
+            <a href="pag10.html" class="temaDropdown">☢️ Rayos gamma</a>
+            <a href="pag11.html" class="temaDropdown">⚛️ Interacción con la materia</a>
+            <a href="pag12.html" class="temaDropdown">🔮 Aplicaciones innovadoras y futuro</a>
+            <a href="https://es.educaplay.com/recursos-educativos/25991854-quiz_de_ondas_electromagneticas.html" class="temaDropdown">🧠 ¡Evaluemos conocimientos!</a>
+        </div>
+    </div>
+
+    <div class="contenedor-principal">
+        <div class="contenidopagina">
+            <table>
+                <tr class="cabeceraprincipal">
+                    <td colspan="2">Aplicaciones Innovadoras y Futuro</td>
+                </tr>
+                <tr class="cabeceraclara">
+                    <td>Tecnologías Emergentes</td>
+                    <td>Retos y Desafíos</td>
+                </tr>
+                <tr>
+                    <td>
+                        <ul><br><br><br>
+                            <li><b>5G:</b> redes móviles más rápidas y con mayor capacidad de conexión.</li><br>
+                            <li><b>Comunicaciones cuánticas:</b> transmisión ultra segura de información.</li><br>
+                            <li><b>Imágenes médicas avanzadas:</b> diagnóstico más preciso con resonancias y rayos X mejorados.</li><br>
+                            <li><b>Internet de las cosas (IoT):</b> hogares y ciudades inteligentes conectados.</li><br>
+                            <li><b>Realidad aumentada y virtual:</b> aplicaciones educativas, médicas y de entretenimiento.</li><br>
+                            <li><b>Inteligencia Artificial:</b> análisis de datos masivos y automatización de procesos.</li><br>
+                            <li><b>Robótica avanzada:</b> cirugía asistida y exploración de entornos peligrosos.</li><br>
+                            <li><b>Energías renovables inteligentes:</b> optimización de paneles solares y redes eléctricas.</li><br>
+                            <li><b>Telemedicina:</b> atención médica remota y monitoreo en tiempo real.</li><br>
+                            <li><b>Vehículos autónomos:</b> transporte seguro y eficiente mediante sensores y comunicación EM.</li>
+                        </ul>
+                    </td>
+                    <td><br><br>
+                        <table width="100%" cellpadding="6">
+                            <tr class="cabeceraclara">
+                                <td>Reto</td>
+                                <td>Descripción</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Contaminación electromagnética</td>
+                                <td>Exceso de radiación en entornos urbanos que afecta a la salud y al medio ambiente.</td>
+                                <td><img src="contaminacion_em.jpg" alt="imagen de contaminación electromagnética" class="subtable-img"></td>
+                            </tr>
+                            <tr>
+                                <td>Sostenibilidad</td>
+                                <td>Uso responsable de tecnologías que consumen energía y generan residuos electrónicos.</td>
+                                <td><img src="sostenibilidad.jpg" alt="imagen de sostenibilidad" class="subtable-img"></td>
+                            </tr>
+                            <tr>
+                                <td>Seguridad y privacidad</td>
+                                <td>Protección de datos personales frente a ciberataques y vulnerabilidades.</td>
+                                <td><img src="seguridad_privacidad.jpg" alt="imagen de seguridad y privacidad" class="subtable-img"></td>
+                            </tr>
+                            <tr>
+                                <td>Acceso desigual</td>
+                                <td>Brecha digital que limita la disponibilidad de tecnologías a ciertas poblaciones.</td>
+                                <td><img src="acceso_desigual.jpg" alt="imagen de acceso desigual" class="subtable-img"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                
+                <tr class="conclusion-row">
+                    <td colspan="2">
+                        <div class="conclusion-title">
+                            <br><br>
+                            Conclusión <br><br><br><br> ¡La esencia de las ondas electromagnéticas!<br><br>
+                        </div>
+                        <div class="conclusion-text">
+                            Las ondas electromagnéticas son la <b>columna vertebral</b> de la tecnología moderna y una <b>fuerza fundamental</b> del universo. Desde las ondas de radio que permiten la comunicación inalámbrica y el funcionamiento del GPS, hasta los rayos X y gamma utilizados en la medicina y la investigación, cubren todo el espectro que nos conecta, nos ilumina y nos permite ver el cosmos.<br><br> Su estudio no solo ha transformado la sociedad con innovaciones como el 5G y la telemedicina, sino que también nos plantea importantes <b>desafíos</b> éticos y ambientales, como la gestión de la contaminación electromagnética y la sostenibilidad energética. <br><br>Comprender su naturaleza y potencial es clave para construir un futuro conectado, seguro y tecnológicamente avanzado.
+                            <br><br>
+                           
+                           
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+<br><br><br><br><br><br>
+ <a href="https://es.educaplay.com/recursos-educativos/25991854-quiz_de_ondas_electromagneticas.html" class="quiz-button">Click aquí para iniciar quiz sobre ondas electromagnéticas<br><br> (Darle en agrandar pantalla si es necesario y  click en iniciar juego...)</a> <br><br><br><a class="quiz-button"><br>
+<i>¡IMPORTANTE!</i> <br>20 preguntas, 5 vidas y 10 preguntas por partida, si contestas mal, la ranita se caerá, mucha suerte! :)<br><br></a>
+<br><br>
+            <img src="futuro.jpg">
+<br><br>
+            <marquee behavior="alternate">
+                ¡El futuro de las ondas electromagnéticas está lleno de innovación y desafíos!
+            </marquee>
+        </div>
+        <br><br><br>
+        <a href="#top" class="enlaceArriba">Ir Arriba</a>
+        <div class="pieContenido">
+            Proyecto 1 TDS "B" 2025, Ondas electromagnéticas.
+        </div>
+
+    </div>
+</body>
+</html>

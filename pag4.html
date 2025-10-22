@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📡 Generación y Detección</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cinzel|Dancing Script|Josefin Sans|Petit Formal Script|Roboto|Numans|Trirong">
+    <style>
+        /* estilo general del body */
+        body {
+            font-family: "Trirong", serif;
+            background-color: #e6f7f5;
+            margin: 0;
+            padding: 0;
+            color: #333; 
+        }
+        
+        /* contenedor principal */
+        .contenedor-principal {
+            width: 90%;
+            max-width: auto;
+            margin: 20px auto;
+            box-shadow: #000000;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* contenido de la página */
+        .contenidopagina {
+            padding: 40px 60px;
+            text-align: left;
+            font-family: "Numans", sans-serif;
+        }        
+
+        /* título principal */
+        .contenidopagina h1 {
+            color: #319795; 
+            font-family: "Numans", sans-serif;
+            text-align: center;
+            font-size: 37px;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* subtítulos secciones */
+        .contenidopagina h2 {
+            color: #319795;
+            padding-bottom: 10px;
+            font-family: "Dancing Script", cursive;
+            margin-top: 35px;
+            font-size: 35px;
+        }
+
+        /* subsubtítulos */
+        .contenidopagina h3 {
+            color: #4fd1c5;
+            font-family: "Josefin Sans", sans-serif;
+            margin-top: 25px;
+            font-size: 22px ;
+        }
+        
+        /* párrafos y listas */
+        .contenidopagina p, .contenidopagina li {
+            line-height: 1.7;
+            text-align: justify;
+        }        
+
+        /* tablas de contenido */
+        .contenidopagina table {
+            border-collapse: collapse;
+            margin: 30px auto;
+            box-shadow: #000000;
+            font-family: "Roboto", sans-serif;
+        }
+
+        /* filas de la tabla */
+        .contenidopagina table tr {
+            background-color: #f7f7f7;
+        }
+        
+        .contenidopagina table tr:hover {
+            background-color: #e6f7f5;
+        }
+
+        /* celdas de la tabla */
+        .contenidopagina table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        /* estilo de encabezado claro */
+        .cabeceraclara td { 
+            background-color: #b2f5ea; 
+            color: #333; 
+            font-weight: bold;
+        }
+
+        /* estilo de encabezado principal */
+        .cabeceraprincipal td {
+            background-color: #4fd1c5; 
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Centrar las imágenes en la tabla */
+        .contenidopagina table td:last-child {
+            text-align: center;
+        }
+
+        /* menú desplegable */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%; 
+            text-align: center;
+            transition: padding-bottom 0.5s;
+        }
+        
+        .dropdown:hover {
+            padding-bottom: 250px; 
+        }
+
+        .droppp {
+            background-color: #4fd1c5;
+            color: white;
+            padding: 14px 24px;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            box-shadow: #000000;
+            font-family: "Roboto", sans-serif;
+        }
+        
+        .droppp:hover {
+            transform: scale(1.05);
+            background-color: #3aa89b;
+        }
+
+        /* contenido del dropdown */
+        .dropdownContent {
+            width: auto;
+            display: none;
+            position: absolute;
+            background-color: #e6f7f5;
+            margin-top: 10px;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .dropdown:hover .dropdownContent {
+            display: block;
+        }
+
+        /* estilo de cada tema del dropdown */
+.temaDropdown {
+    display: inline-block; /* Mostrar en línea */
+    width: 180px; /* Ancho fijo */
+    height: 40px; /* Alto fijo */
+    padding: 8px 14px; /* Espaciado interno */
+    vertical-align: top; /* Alineación al top */
+    margin: 8px; /* Margen */
+    background-color: #4fd1c5; /* Fondo turquesa */
+    color: white; /* Texto blanco */
+    text-align: center; /* Centrar texto */
+    text-decoration: none; /* Sin subrayado */
+    border-radius: 8px; /* Bordes redondeados */
+    font-family: "Josefin Sans", sans-serif; /* Fuente */
+    font-weight: bold; /* Negrita */
+    font-size: 16px; /* Tamaño fuente */
+    transition: transform 0.5s; /* Animación suave */
+}
+        
+        .temaDropdown:hover {
+            background-color: #3aa89b;
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* pie de página */
+.pieContenido {
+    background-color: #319795; /* Fondo turquesa oscuro */
+    color: white; /* Texto blanco */
+    padding: 20px; /* Espaciado interno */
+    text-align: center; /* Centrar texto */
+    font-family: "Roboto", sans-serif; /* Fuente */
+    border-radius: 0 0 12px 12px; /* Bordes redondeados solo abajo */
+}
+
+        /* Estilos para las imágenes con clases nombradas - imágenes agrandadas */
+        .circuito {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+        }
+        .atomo {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+        }
+        .cuerpo_negro {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+        }
+        .nuclear {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+        }
+
+        /* Estilos para el enlace de ir arriba */
+        .enlaceArriba {
+            display: block;
+            text-align: right;
+            margin-top: 40px;
+            font-size: 28px;
+            color: #319795;
+            text-decoration: none;
+            margin-right: 15px;
+            font-family: Dancing Script ;
+            font-weight: bold;
+        }
+
+        .enlaceArriba:hover {
+            color: #4fd1c5;
+        }
+        td {
+            font-family: "Numans";
+        }
+    </style>
+</head>
+<body>
+    <div class="dropdown">
+        <a href="#" class="droppp">Ver temas principales...</a>
+        
+        <div class="dropdownContent">
+            <a href="index.html" class="temaDropdown">🏠 Ir a página principal</a>
+            <a href="pag1.html" class="temaDropdown">🌊 ¿Qué son las ondas electromagnéticas?</a>
+            <a href="pag2.html" class="temaDropdown">🌈 El espectro electromagnético</a>
+            <a href="pag3.html" class="temaDropdown">⚙️ Propiedades fundamentales</a>
+            <a href="pag4.html" class="temaDropdown">📡 Generación y detección</a>
+            <a href="pag5.html" class="temaDropdown">📻 Ondas de radio y microondas</a>
+            <a href="pag6.html" class="temaDropdown">🔥 Infrarrojo y radiación térmica</a>
+            <a href="pag7.html" class="temaDropdown">👁️ Luz visible y percepción humana</a>
+            <a href="pag8.html" class="temaDropdown">☀️ Ultravioleta (UV): beneficios y riesgos</a>
+            <a href="pag9.html" class="temaDropdown">🩻 Rayos X</a>
+            <a href="pag10.html" class="temaDropdown">☢️ Rayos gamma</a>
+            <a href="pag11.html" class="temaDropdown">⚛️ Interacción con la materia</a>
+            <a href="pag12.html" class="temaDropdown">🔮 Aplicaciones innovadoras y futuro</a>
+            <a href="https://es.educaplay.com/recursos-educativos/25991854-quiz_de_ondas_electromagneticas.html" class="temaDropdown">🧠 ¡Evaluemos conocimientos!</a>
+        </div>
+    </div>
+    
+    <div class="contenedor-principal">
+        <div class="contenidopagina">
+            <h1 align="center">📡 Generación y detección de ondas electromagnéticas</h1>
+            <hr size=2 width="100%" color=" #319795"> 
+            
+            <h2>1. El principio de la generación</h2>
+            <p>La creación de una Onda Electromagnética (OEM) se basa en la <b>aceleración de cargas eléctricas</b>.</p><br>
+            
+            <h3>¿Cómo se crean?</h3>
+            <ul>
+                <li><b>Cargas aceleradas:</b> Una carga eléctrica que cambia su velocidad o dirección crea campos eléctricos y magnéticos que se propagan.</li><br>
+                <li><b>La dualidad:</b> El campo eléctrico variable produce un campo magnético variable, y viceversa. Esta interdependencia permite que la perturbación se propague a la velocidad de la luz (c).</li><br><br>
+            </ul>
+            
+            <h3>Mecanismos comunes de generación</h3>
+            <table border="1" cellpadding="10" width="100%" align="center">
+                <tr class="cabeceraclara">
+                    <td><b>Mecanismo</b></td>
+                    <td><b>Descripción</b></td>
+                    <td><b>Ejemplos de OEM generada</b></td>
+                    <td><b>Imagen</b></td>
+                </tr>
+                <tr>
+                    <td><b>Circuitos oscilantes</b></td>
+                    <td>Electrones oscilando rápidamente en una antena (Circuitos LC)</td>
+                    <td>Ondas de radio y microondas</td>
+                    <td><br><img src="circuito.jpg" alt="Circuito Oscilante" class="circuito"><br><br></td>
+                </tr>
+                <tr>
+                    <td><b>Transiciones electrónicas</b></td>
+                    <td>Electrones en los átomos cambian de un nivel de energía a otro (saltos cuánticos)</td>
+                    <td>Luz visible, Ultravioleta (UV), Rayos X</td>
+                    <td><br><img src="atomo.jpg" alt="Transición Electrónica" class="atomo"><br><br></td>
+                </tr>
+                <tr>
+                    <td><b>Radiación de cuerpo negro</b></td>
+                    <td>Vibración térmica de los átomos y moléculas debido a su temperatura</td>
+                    <td>Radiación infrarroja y térmica</td>
+                    <td><br><img src="cuerpo_negro.jpg" alt="Radiación de Cuerpo Negro" class="cuerpo_negro"><br><br></td>
+                </tr>
+                <tr>
+                    <td><b>Desintegración nuclear</b></td>
+                    <td>Cambios en el núcleo atómico liberando alta energía</td>
+                    <td>Rayos gamma</td>
+                    <td><br><img src="nuclear.jpg" alt="Desintegración Nuclear" class="nuclear"><br><br></td>
+                </tr>
+            </table>
+            <br><br>
+            <a href="#top" class="enlaceArriba">Ir Arriba</a>
+        </div>
+
+        <div class="pieContenido">
+            Proyecto 1 TDS "B" 2025, Ondas electromagnéticas.
+        </div>
+    </div>
+</body>
+</html>

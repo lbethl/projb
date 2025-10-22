@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+
+<html>
+<head>
+    <title>⚙️ Propiedades Fundamentales</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cinzel|Dancing Script|Josefin Sans|Petit Formal Script|Roboto|Numans|Trirong">
+    <style>    
+        /* Dropdown principal */
+        .dropdown {
+            position: relative; /* permite posicionamiento relativo del contenido desplegable */
+            display: inline-block; /* hace que el botón y contenido estén en línea */
+            margin-top: 20px;
+            width: 100%; 
+            text-align: center;
+            transition: padding-bottom 0.5s; /* transición suave al expandirse */
+        }
+
+        /* Expandir dropdown al pasar mouse */
+        .dropdown:hover {
+            padding-bottom: 250px; /* espacio para mostrar contenido */
+        }
+
+        /* Botón del dropdown */
+        .droppp {
+            background-color: #4fd1c5;
+            color: white;
+            padding: 14px 24px;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: transform 0.3s; /* animación suave al hacer hover */
+            font-family: "Roboto", sans-serif;
+        }
+
+        /* Efecto hover botón */
+        .droppp:hover {
+            transform: scale(1.05); /* leve aumento de tamaño */
+        }
+
+        /* Contenido del dropdown */
+        .dropdownContent {
+            display: none; /* oculto por defecto */
+            position: absolute; 
+            background-color: #e6f7f5; 
+            width: auto; 
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center; 
+        }
+
+        /* Mostrar contenido al hacer hover */
+        .dropdown:hover .dropdownContent {
+            display: block;
+        }
+
+        /* Estilo de los enlaces dentro del dropdown */
+.temaDropdown {
+    display: inline-block; /* Mostrar en línea */
+    width: 180px; /* Ancho fijo */
+    height: 40px; /* Alto fijo */
+    padding: 8px 14px; /* Espaciado interno */
+    vertical-align: top; /* Alineación al top */
+    margin: 8px; /* Margen */
+    background-color: #4fd1c5; /* Fondo turquesa */
+    color: white; /* Texto blanco */
+    text-align: center; /* Centrar texto */
+    text-decoration: none; /* Sin subrayado */
+    border-radius: 8px; /* Bordes redondeados */
+    font-family: "Josefin Sans", sans-serif; /* Fuente */
+    font-weight: bold; /* Negrita */
+    font-size: 16px; /* Tamaño fuente */
+    transition: transform 0.5s; /* Animación suave */
+}
+
+        /* Hover de los enlaces */
+        .temaDropdown:hover {
+            background-color: #3aa89b;
+            transform: scale(1.1);
+            color: white; 
+        }
+
+        /* Estilo general del body */
+        body {
+            font-family: "Trirong", serif;
+            background-color: #e6f7f5;
+            color: #333;
+        }
+
+        /* Contenedor principal de la página */
+        .contenedorPrincipal {
+            width: 90%;
+            max-width: auto; /* ancho máximo automático */
+            margin: 30px auto;
+            box-shadow: #000000; /* sombra del contenedor */
+            background-color: white;
+            border-radius: 12px;
+        }
+
+        /* Contenido interno de la página */
+        .contenidopagina {
+            padding: 40px 60px; /* espacio interno */
+            text-align: left;
+            font-family: "Numans", sans-serif;
+            min-height: 400px; /* altura mínima */
+        }
+
+        /* Título principal */
+        .contenidopagina h1 {
+            color: #319795;
+            font-family: "Numans", sans-serif;
+            text-align: center;
+            font-size: 42px;
+            padding: 10px 0;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #4fd1c5; /* línea decorativa */
+        }
+
+        /* Subtítulos secciones */
+        .contenidopagina h2 {
+            color: #319795;
+            padding: 15px 0 10px 0;
+            font-family: "Dancing Script", cursive;
+            margin-top: 50px;
+            font-size: 38px;
+            text-align: center;
+        }
+
+        /* Subsubtítulos */
+        .contenidopagina h3 {
+            color: #4fd1c5;
+            font-family: "Josefin Sans", sans-serif;
+            margin-top: 30px;
+            padding: 5px 15px;
+            background-color: #e6f7f5; 
+            border-left: 5px solid #319795; /* barra decorativa */
+        }
+
+        /* Párrafos y listas */
+        .contenidopagina p, .contenidopagina li {
+            line-height: 1.8;
+            text-align: justify;
+            font-family: "Numans", sans-serif;
+            margin-left: 20px;
+        }
+
+        /* Tablas del contenido */
+        .contenidopagina table {
+            border-collapse: collapse; /* evita espacios entre celdas */
+            margin: 20px auto;
+            box-shadow: #000000;
+            font-family: "Roboto", sans-serif;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Celdas de tabla */
+        .contenidopagina table td {
+            padding: 15px;
+            border-left: none;
+            border-right: none;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        /* Cabecera de la tabla */
+        .cabeceraprincipal td {
+            background-color: #4fd1c5;
+            color: white;
+            font-weight: bold;
+            border: none;
+            text-align: center;
+        }
+
+        /* Efecto hover de fila */
+        .contenidopagina table tr:hover {
+            background-color: #b2f5ea;
+        }
+
+        /* Pie de página de la sección */
+        .pieContenido {
+            background-color: #319795;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-family: "Roboto", sans-serif;
+            border-radius: 0 0 12px 12px; /* esquinas redondeadas inferiores */
+            margin-top: 30px;
+        }
+
+        /* Secciones generales */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        /* Imágenes dentro de secciones */
+        .section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: #000000;
+        }
+
+        /* Enlaces inferiores decorativos */
+        .enlaceInferior {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: "Josefin Sans", sans-serif;
+            color: #319795;
+            text-decoration: none;
+            border: 2px solid #4fd1c5;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .enlaceInferior:hover {
+            background-color: #e6f7f5; /* cambio de fondo al pasar mouse */
+        }
+
+        /* Anuncio pie */
+        .anuncioPie {
+            background-color: #b2f5ea;
+            color: #319795;
+            padding: 10px;
+            margin-top: 30px;
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        /* Estilo de fórmulas */
+        .formula {
+            font-family: "Times New Roman", serif;
+            font-size: 19px;
+            display: block;
+            padding: 5px ;
+        }
+
+        /* Estilos para el enlace de ir arriba */
+        .enlaceArriba {
+            display: block;
+            text-align: right;
+            margin-top: 40px;
+            font-size: 27px;
+            color: #319795;
+            text-decoration: none;
+            margin-right: 10px;
+            font-family: Dancing Script ;
+            font-weight: bold;
+        }
+
+        .enlaceArriba:hover {
+            color: #4fd1c5;
+        }
+
+        /* Estilo para los comportamientos sin tabla */
+        .comportamiento {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: #000000;
+        }
+
+        .comportamiento h3 {
+            color: #319795;
+            font-family: "Josefin Sans", sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .comportamiento p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .comportamiento img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Ajustes de tamaño para cada clase específica - imágenes aún más pequeñas */
+        .reflexion img {
+            width: 20%; /* Más pequeño para reflexión */
+        }
+
+        .refraccion img {
+            width: 25%; /* Más pequeño para refracción */
+        }
+
+        .difraccion img {
+            width: 15%; /* Más pequeño para difracción */
+        }
+
+        .polarizacion img {
+            width: 22%; /* Más pequeño para polarización */
+        }
+
+        td {
+            font-family: "Numans";
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dropdown">
+        <a href="#" class="droppp">Ver temas principales...</a>
+        
+        <div class="dropdownContent">
+            <a href="index.html" class="temaDropdown">🏠 Ir a página principal</a>
+            <a href="pag1.html" class="temaDropdown">🌊 ¿Qué son las ondas electromagnéticas?</a>
+            <a href="pag2.html" class="temaDropdown">🌈 El espectro electromagnético</a>
+            <a href="pag3.html" class="temaDropdown">⚙️ Propiedades fundamentales</a>
+            <a href="pag4.html" class="temaDropdown">📡 Generación y detección</a>
+            <a href="pag5.html" class="temaDropdown">📻 Ondas de radio y microondas</a>
+            <a href="pag6.html" class="temaDropdown">🔥 Infrarrojo y radiación térmica</a>
+            <a href="pag7.html" class="temaDropdown">👁️ Luz visible y percepción humana</a>
+            <a href="pag8.html" class="temaDropdown">☀️ Ultravioleta (UV): beneficios y riesgos</a>
+            <a href="pag9.html" class="temaDropdown">🩻 Rayos X</a>
+            <a href="pag10.html" class="temaDropdown">☢️ Rayos gamma</a>
+            <a href="pag11.html" class="temaDropdown">⚛️ Interacción con la materia</a>
+            <a href="pag12.html" class="temaDropdown">🔮 Aplicaciones innovadoras y futuro</a>
+            <a href="https://es.educaplay.com/recursos-educativos/25991854-quiz_de_ondas_electromagneticas.html" class="temaDropdown">🧠 ¡Evaluemos conocimientos!</a>
+        </div>
+    </div>
+    
+    <div class="contenedorPrincipal">
+        <div class="contenidopagina">
+
+            <h1>⚙️ Propiedades Fundamentales de las Ondas Electromagnéticas</h1>
+
+            <div class="section">
+                <br><br>
+                <h2>Velocidad de la luz (c)</h2>
+                <p>
+                    Una de las propiedades más cruciales es que todas las ondas electromagnéticas, independientemente de su frecuencia o longitud de onda, viajan a la misma velocidad en el vacío. Esta es la <b>velocidad de la luz</b>, una constante universal:
+                    <br><br>
+                    <i style="color: #4fd1c5; display: block; text-align: center; font-size: 26px; font-family: Times New Roman"><b>c</b> = 3.00  x  10<sup>8</sup> m/s</i>
+                </p><br><br><br>
+            </div>
+
+            <div class="section">
+                <h2>Relación entre frecuencia, longitud de onda y energía</h2>
+                <p>
+                    Aunque viajan a la misma velocidad, las ondas electromagnéticas difieren en su <b>frecuencia</b> (<i>f</i>), <b>longitud de onda</b> (<i>&lambda;</i>) y, consecuentemente, en la <b>energía</b> (<i>E</i>) que transportan. Estas magnitudes están intrínsecamente ligadas por las siguientes ecuaciones:
+                </p>
+                <table  cellpadding="8">
+                    <tr class="cabeceraprincipal">
+                        <td><b>Magnitud</b></td>
+                        <td><b>Símbolo</b></td>
+                        <td><b>Fórmula de Relación</b></td>
+                    </tr>
+                    <tr>
+                        <td>Velocidad, Longitud de onda y frecuencia</td>
+                        <td><b>c</b> / <b>&lambda;</b> / <b>f</b></td>
+                        <td><i class="formula"><b>c</b> = <b>&lambda;</b> x <b>f</b></i></td>
+                    </tr>
+                    <tr>
+                        <td>Energía y frecuencia (Fórmula de Planck)</td>
+                        <td><b>E</b> / <b>f</b></td>
+                        <td><i class="formula"><b>E</b> = <b>h</b> x <b>f</b></i></td>
+                    </tr>
+                    <tr>
+                        <td>Constante de Planck</td>
+                        <td><b>h</b></td>
+                        <td><i class="formula" style="font-size: 20px;"><b>h</b> &asymp; 6.626 &times; 10<sup>-34</sup> J&times;s</i></td>
+                    </tr>
+                </table>
+            </div>
+<br><br><br>
+            <div class="section">
+                <h2>Comportamiento ondulatorio clásico</h2>
+                <p>
+                    Las ondas electromagnéticas exhiben comportamientos clásicos que demuestran su naturaleza ondulatoria. Estos fenómenos son fundamentales para su aplicación en telecomunicaciones y óptica:
+                </p><br><br>
+                <div class="comportamiento reflexion">
+                    <h3>Reflexión</h3>
+                    <p>Es el rebote de una onda al encontrarse con una superficie. Este principio permite que veamos objetos y es la base de los espejos y radares.</p>
+                    <img src="reflexion.jpg">
+                </div>
+                <div class="comportamiento refraccion">
+                    <h3>Refracción</h3>
+                    <p>Es el cambio en la dirección y la velocidad de una onda cuando pasa de un medio a otro (por ejemplo, del aire al agua), lo que permite el funcionamiento de lentes y prismas.</p>
+                    <img src="refraccion.jpg">
+                </div>
+                <div class="comportamiento difraccion">
+                    <h3>Difracción</h3>
+                    <p>Es la capacidad de la onda para curvarse alrededor de los bordes de un obstáculo o pasar a través de pequeñas aberturas.</p>
+                    <img src="difraccion.jpg">
+                </div>
+                <div class="comportamiento polarizacion">
+                    <h3>Polarización</h3>
+                    <p>Es la restricción de la vibración del campo eléctrico de la onda a un solo plano, algo que se utiliza en lentes polarizadas y antenas de radio.</p>
+                    <img src="polarizacion.jpg">
+                </div>
+            </div>
+            <br><br>
+            <a href="#top" class="enlaceArriba">Ir Arriba</a>
+        </div>
+        <marquee class="anuncioPie" behavior="alternate">
+            ¡Las propiedades fundamentales explican cómo entendemos la luz y el universo!
+        </marquee>
+        <div class="pieContenido">
+            Proyecto 1 TDS "B" 2025, Ondas electromagnéticas.
+        </div>
+    </div>
+</body>
+</html>
